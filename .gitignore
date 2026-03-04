@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Build artifacts
+build/
+dist/
+frontend/build/
+
+# Environment / local runtime
+.env
+*.log
+uvicorn.log
+
+# IDE
+.vscode/
+
+# Data / local DB
+*.db
+backend/storage/
+backend/models/
+
+# OS
+.DS_Store
+Thumbs.db

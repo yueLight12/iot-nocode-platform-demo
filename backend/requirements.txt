@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+pydantic
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart
+aiofiles
+pandas
+numpy
+scikit-learn
+requests
+psycopg2-binary
+joblib
+pydantic-settings

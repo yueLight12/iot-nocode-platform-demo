@@ -1,0 +1,105 @@
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-iot}
+    volumes:
+      - platform_db_data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - ./.env.platform
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://postgres:postgres@db:5432/iot}
+      ORION_URL: ${ORION_URL:-http://host.docker.internal:1026/v2/entities}
+      SECRET_KEY: ${SECRET_KEY:-change-me}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+    depends_on:
+      - db
+    volumes:
+      - platform_storage:/app/storage
+      - platform_models:/app/models
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      target: production
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-http://localhost:8000}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+  mongo-db:
+    image: mongo:6
+    profiles: ["fiware"]
+    restart: unless-stopped
+    volumes:
+      - platform_mongo_data:/data/db
+    ports:
+      - "${MONGO_HOST_PORT:-27017}:27017"
+
+  orion:
+    image: fiware/orion:3.10.1
+    profiles: ["fiware"]
+    restart: unless-stopped
+    depends_on:
+      - mongo-db
+    command: -dbhost mongo-db -logLevel INFO -corsOrigin __ALL -insecureNotif
+    ports:
+      - "${ORION_HOST_PORT:-1026}:1026"
+
+  crate-db:
+    image: crate:5.7.6
+    profiles: ["fiware"]
+    restart: unless-stopped
+    command: crate -Cauth.host_based.enabled=false -Ccluster.name=fiware-crate
+    volumes:
+      - platform_crate_data:/data
+    ports:
+      - "${CRATE_HTTP_PORT:-4200}:4200"
+      - "${CRATE_PSQL_PORT:-5432}:5432"
+
+  quantumleap:
+    image: orchestracities/quantumleap:latest
+    profiles: ["fiware"]
+    restart: unless-stopped
+    depends_on:
+      - crate-db
+    environment:
+      CRATE_HOST: crate-db
+      USE_GEOCODING: "False"
+    ports:
+      - "${QUANTUMLEAP_PORT:-8668}:8668"
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    profiles: ["fiware"]
+    restart: unless-stopped
+    depends_on:
+      - crate-db
+    volumes:
+      - platform_grafana_data:/var/lib/grafana
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"
+
+volumes:
+  platform_db_data:
+  platform_storage:
+  platform_models:
+  platform_mongo_data:
+  platform_crate_data:
+  platform_grafana_data:

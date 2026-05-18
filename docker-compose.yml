@@ -8,7 +8,7 @@ services:
     volumes:
       - db_data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
   backend:
     build: ./backend
@@ -16,7 +16,10 @@ services:
       - ./backend/.env.example
     environment:
       - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/iot
-      - ORION_URL=http://orion:1026/v2/entities
+      - ORION_URL=http://host.docker.internal:1026/v2/entities
+    volumes:
+      - backend_storage:/app/storage
+      - backend_models:/app/models
     depends_on:
       - db
     ports:
@@ -33,3 +36,5 @@ services:
 
 volumes:
   db_data:
+  backend_storage:
+  backend_models:

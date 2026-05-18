@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     ALGORITHM: str = 'HS256'
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     ORION_URL: str = 'http://localhost:1026/v2/entities'
+    QUANTUMLEAP_NOTIFY_URL: str = 'http://quantumleap:8668/v2/notify'
+    MAX_UPLOAD_MB: int = 50
 
 
 settings = Settings()

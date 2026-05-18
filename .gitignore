@@ -18,6 +18,7 @@ frontend/build/
 
 # Environment / local runtime
 .env
+.env.platform
 *.log
 uvicorn.log
 
@@ -32,3 +33,12 @@ backend/models/
 # OS
 .DS_Store
 Thumbs.db
+
+# Separate portfolio/demo projects not included in this repository
+ai-agents-portfolio/
+cloned-flores-amarillas-py/
+flower-yellow-garden/
+ml-portfolio-studio/
+mobile-wearable-ble/
+MobileWearableBLE/
+rosa-turtle-json/

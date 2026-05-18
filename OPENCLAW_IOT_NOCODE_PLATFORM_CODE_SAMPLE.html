@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IoT No-Code Platform Demo - Code Sample</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 0.65in;
+    }
+
+    body {
+      color: #1f2933;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    h1 {
+      color: #102a43;
+      font-size: 21pt;
+      margin: 0 0 4px;
+    }
+
+    h2 {
+      border-bottom: 1px solid #d9e2ec;
+      color: #243b53;
+      font-size: 12.5pt;
+      margin: 18px 0 7px;
+      padding-bottom: 3px;
+    }
+
+    p {
+      margin: 0 0 8px;
+    }
+
+    ul {
+      margin: 5px 0 8px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin: 3px 0;
+    }
+
+    code {
+      background: #f0f4f8;
+      border-radius: 3px;
+      color: #102a43;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.5pt;
+      padding: 1px 4px;
+    }
+
+    pre {
+      background: #f0f4f8;
+      border: 1px solid #d9e2ec;
+      border-radius: 5px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.25pt;
+      line-height: 1.35;
+      margin: 7px 0 10px;
+      padding: 9px 10px;
+      white-space: pre-wrap;
+    }
+
+    a {
+      color: #0b5cad;
+      text-decoration: none;
+    }
+
+    .meta {
+      color: #52606d;
+      font-size: 10pt;
+      margin-bottom: 14px;
+    }
+
+    .summary {
+      background: #f8fafc;
+      border-left: 4px solid #0b5cad;
+      margin: 10px 0 14px;
+      padding: 10px 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .box {
+      border: 1px solid #d9e2ec;
+      border-radius: 5px;
+      padding: 9px 10px;
+    }
+
+    .box strong {
+      color: #102a43;
+    }
+
+    .footer {
+      color: #627d98;
+      font-size: 9pt;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>IoT No-Code Platform Demo</h1>
+  <p class="meta">
+    Technical work sample for software engineering, AI tooling, and IoT integration roles<br>
+    GitHub: <a href="https://github.com/yueLight12/iot-nocode-platform-demo">https://github.com/yueLight12/iot-nocode-platform-demo</a>
+  </p>
+
+  <div class="summary">
+    <p><strong>Summary:</strong> A full-stack no-code IoT and machine-learning platform demo with a React frontend, FastAPI backend, Postgres persistence, dataset upload/preprocessing workflows, model training endpoints, Arduino/IoT agent generation, and optional FIWARE integration through Docker Compose.</p>
+  </div>
+
+  <h2>Project Purpose</h2>
+  <p>
+    This project demonstrates a practical platform workflow: users can authenticate, upload datasets, inspect and preprocess data, train or tune models, validate predictions, generate IoT/Arduino integration artifacts, and connect generated context data to FIWARE Orion.
+  </p>
+
+  <h2>What The Reviewer Can Inspect</h2>
+  <div class="grid">
+    <div class="box">
+      <strong>Application Features</strong>
+      <ul>
+        <li>User registration and login flow.</li>
+        <li>Dataset upload, preview, preprocessing, and validation views.</li>
+        <li>Model training and hyperparameter tuning endpoints.</li>
+        <li>Realtime IoT data and workspace transfer screens.</li>
+        <li>Arduino NGSI v2 agent generation.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>Engineering Surface</strong>
+      <ul>
+        <li>FastAPI backend with modular route files.</li>
+        <li>React frontend with page-level workflows.</li>
+        <li>Docker Compose for local and portable deployment.</li>
+        <li>Postgres-backed persistence.</li>
+        <li>Optional FIWARE services: Orion, Mongo, CrateDB, QuantumLeap, Grafana.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Technical Stack</h2>
+  <ul>
+    <li><strong>Frontend:</strong> React, JavaScript, Bootstrap-style UI</li>
+    <li><strong>Backend:</strong> Python, FastAPI, SQLAlchemy</li>
+    <li><strong>ML workflow:</strong> preprocessing, training, tuning, validation, sample datasets</li>
+    <li><strong>Database:</strong> PostgreSQL</li>
+    <li><strong>Deployment:</strong> Docker, Docker Compose, portable env file</li>
+    <li><strong>IoT context:</strong> NGSI v2 / FIWARE Orion integration path</li>
+  </ul>
+
+  <h2>Relevant Design Decisions</h2>
+  <ul>
+    <li><strong>Workflow-first UI:</strong> pages map to the steps a user needs in a no-code ML/IoT platform.</li>
+    <li><strong>Backend route separation:</strong> auth, datasets, preprocessing, model training, and IoT behavior are split into focused API modules.</li>
+    <li><strong>Portable deployment:</strong> <code>docker-compose.platform.yml</code> and <code>.env.platform.example</code> let reviewers run the platform on another machine without changing local development files.</li>
+    <li><strong>Optional FIWARE stack:</strong> the base app can run alone, while IoT context services can be enabled through a Compose profile.</li>
+    <li><strong>Sample datasets:</strong> included classification, regression, and clustering examples make the demo easier to review.</li>
+  </ul>
+
+  <h2>Repository Structure</h2>
+  <pre>iot-nocode-platform-demo/
+  backend/
+    app/api/
+    app/ml/
+    app/core/
+    requirements.txt
+    Dockerfile
+  frontend/
+    src/pages/
+    src/api.js
+    Dockerfile
+  sample_datasets/
+  scripts/
+  docker-compose.yml
+  docker-compose.platform.yml
+  PLATFORM_INSTALL.md
+  README.no-code-iot.md</pre>
+
+  <h2>How To Run Locally</h2>
+  <p>Portable Docker workflow:</p>
+  <pre>Copy-Item .env.platform.example .env.platform
+.\start-platform.ps1</pre>
+
+  <p>Portable Docker workflow with FIWARE services:</p>
+  <pre>.\start-platform.ps1 -WithFiware</pre>
+
+  <p>Development workflow:</p>
+  <pre>cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+cd ../frontend
+npm install
+npm start</pre>
+
+  <h2>Primary URLs</h2>
+  <ul>
+    <li>Frontend: <code>http://localhost:3000</code></li>
+    <li>Backend API: <code>http://localhost:8000</code></li>
+    <li>Orion version endpoint when FIWARE is enabled: <code>http://localhost:1026/version</code></li>
+    <li>Grafana when FIWARE is enabled: <code>http://localhost:3001</code></li>
+  </ul>
+
+  <h2>Why This Fits The Role</h2>
+  <p>
+    The project shows full-stack product engineering across frontend workflows, API design, data/ML operations, containerized deployment, and external platform integration. It is useful as a technical sample because reviewers can inspect real application boundaries, not just isolated snippets.
+  </p>
+
+  <p class="footer">
+    Prepared as a concise code sample. Full source code is available at the GitHub link above.
+  </p>
+</body>
+</html>

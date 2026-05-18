@@ -11,7 +11,7 @@ export default function Login(){
   // if already logged in, send to datasets
   useEffect(() => {
     if(localStorage.getItem('token')){
-      navigate('/datasets');
+      navigate('/datasets/view', { replace: true });
     }
   }, [navigate]);
 
@@ -23,6 +23,8 @@ export default function Login(){
       console.log('register response', res);
       setMsg('Registered. Token received.');
       localStorage.setItem('token', res.access_token);
+      window.dispatchEvent(new Event('auth-changed'));
+      navigate('/datasets/view', { replace: true });
     }catch(err){ setMsg(err.response?.data?.detail || err.message) }
   }
   async function handleLogin(e){
@@ -32,6 +34,8 @@ export default function Login(){
       console.log('login response', res);
       setMsg('Logged in.');
       localStorage.setItem('token', res.access_token);
+      window.dispatchEvent(new Event('auth-changed'));
+      navigate('/datasets/view', { replace: true });
     }catch(err){ setMsg(err.response?.data?.detail || err.message) }
   }
   return (
